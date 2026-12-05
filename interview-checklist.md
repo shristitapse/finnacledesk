@@ -35,11 +35,17 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
+1. In module 1 - we built the call_gemini() which calls the google's gemini api with message and system instruction. 
+2. The rule ID quoted from the search tells us whether the AI's answer is right. When you ask about made-up rule then it shows no citation. 
 3.
 4. when the model api fails, we retry 3 times and then give an error. Its called exponential backoff.
-5.
-6.
+5. .env and chroma_data does not goes into the model and it should not as it contains your api keys and chroma data. 
+
+6. Data Structures: exponential backoff, the best k-kept 
 7. one answer costs 8 times the input question. 
 8.
+Module 1: Tag- module-1 
+Functions: call_gemini() 
+
+Module 2: Tag- module-2
+Functions: slpit_into_rules(), search(), found_rule_ids()
