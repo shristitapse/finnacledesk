@@ -38,8 +38,8 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4. when the model api fails, we retry 3 times and then give an error. Its called exponential backoff.
 5.
 6.
-7.
+7. one answer costs 8 times the input question. 
 8.
