@@ -49,4 +49,48 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    # Record start time to measure total duration including retries
+    start_time = time.time()
+    
+    # Define the API call with retry logic
+    @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=4))
+    def _call_with_retry():
+        # Create Gemini client with API key from environment
+        client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+        
+        # Call Gemini API with the message and system instruction
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=message_text,
+            config=types.GenerateContentConfig(system_instruction=system_instruction)
+        )
+        
+        return response
+    
+    try:
+        # Execute the API call (will retry up to 3 times on any exception)
+        response = _call_with_retry()
+        
+        # Extract reply text (use empty string if no text in response)
+        reply = getattr(response, "text", "")
+        
+        # Read token counts from usage_metadata and map to our field names
+        usage_metadata = {
+            "input_tokens": response.usage_metadata.prompt_token_count,
+            "output_tokens": response.usage_metadata.candidates_token_count,
+            "total_tokens": response.usage_metadata.total_token_count
+        }
+        
+        # Calculate total duration including all retries and waits
+        duration = time.time() - start_time
+        
+        # Return the result dict
+        return {
+            "reply": reply,
+            "usage_metadata": usage_metadata,
+            "duration": duration
+        }
+        
+    except Exception as e:
+        # All retry attempts failed - raise our application error
+        raise GeminiAPIError(f"Gemini API unavailable after 3 attempts: {type(e).__name__}")
