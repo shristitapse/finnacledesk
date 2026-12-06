@@ -36,16 +36,31 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. In module 1 - we built the call_gemini() which calls the google's gemini api with message and system instruction. 
-2. The rule ID quoted from the search tells us whether the AI's answer is right. When you ask about made-up rule then it shows no citation. 
-3.
-4. when the model api fails, we retry 3 times and then give an error. Its called exponential backoff.
-5. .env and chroma_data does not goes into the model and it should not as it contains your api keys and chroma data. 
+In module 2 - we built the RAG model. We performed the chunking, embedding and built the search() and found_rule_ids() function.
+In module 3 - we built the mcp tool calling. We made a tool called get_my_expense_claims that returns an employee's own expense claims as JSON.
 
-6. Data Structures: exponential backoff, the best k-kept 
+2. The rule ID quoted from the search tells us whether the AI's answer is right. When you ask about made-up rule then it shows no citation. 
+
+3. The agent is not allowed to take any inputs. We are using test_the_tool_takes_no_input() for enforcing it. 
+
+4. when the model api fails, we retry 3 times and then give an error. Its called exponential backoff.
+
+5. .env and chroma_data does not goes into the model and it should not as it contains your api keys and chroma data. 
+In module 3a- the agent does not take any input and we verify this via test_the_tool_takes_no_input()
+
+6. Data Structures: 
+Module 1 &2: exponential backoff, the best k-kept 
+Module 3a: tim sorts, binary search, hash
+
 7. one answer costs 8 times the input question. 
+
 8.
 Module 1: Tag- module-1 
 Functions: call_gemini() 
 
 Module 2: Tag- module-2
 Functions: slpit_into_rules(), search(), found_rule_ids()
+
+Module 3: Tag- module-3 
+Functions: tool- get_my_expense_claims, test_the_tool_exists(), test_the_tool_takes_no_input(), test_a_call_with_no_asker_is_refused()
+
