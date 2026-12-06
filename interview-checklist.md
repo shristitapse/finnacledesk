@@ -37,11 +37,13 @@ For each question, write two or three sentences in your own words, with one real
 
 1. In module 1 - we built the call_gemini() which calls the google's gemini api with message and system instruction. 
 In module 2 - we built the RAG model. We performed the chunking, embedding and built the search() and found_rule_ids() function.
-In module 3 - we built the mcp tool calling. We made a tool called get_my_expense_claims that returns an employee's own expense claims as JSON.
+In module 3a - we built the mcp tool calling. We made a tool called get_my_expense_claims that returns an employee's own expense claims as JSON.
+In module 3b - we implemented guard rails- 1.privacy- no access to other employee's data 2. budget- stops after 4 ai calls 
 
 2. The rule ID quoted from the search tells us whether the AI's answer is right. When you ask about made-up rule then it shows no citation. 
 
-3. The agent is not allowed to take any inputs. We are using test_the_tool_takes_no_input() for enforcing it. 
+3. Module 3a:The agent is not allowed to take any inputs. We are using test_the_tool_takes_no_input() for enforcing it. 
+Module 3b:the agent has implemented guard rails for employees not accessing other employee's data and to stop after 4 ai calls 
 
 4. when the model api fails, we retry 3 times and then give an error. Its called exponential backoff.
 
@@ -51,6 +53,7 @@ In module 3a- the agent does not take any input and we verify this via test_the_
 6. Data Structures: 
 Module 1 &2: exponential backoff, the best k-kept 
 Module 3a: tim sorts, binary search, hash
+Module 3b: Graph, State Machine 
 
 7. one answer costs 8 times the input question. 
 
