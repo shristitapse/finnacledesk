@@ -37,7 +37,7 @@ PROJECT_FOLDER = Path(__file__).parent.absolute()
 KEY_NAME = "approval.key"
 KEY_PATH: Path | None = None  # tests may set this; otherwise the key sits next to the claims database
 EMPLOYEES_CSV = PROJECT_FOLDER / "data" / "employees.csv"
-LINK_BASE = "http://127.0.0.1:8200/approve?t="
+LINK_BASE = "http://127.0.0.1:8000/approve?t="
 LINK_HOURS = 48
 DECISIONS = {"approve": "approved", "reject": "rejected"}
 
