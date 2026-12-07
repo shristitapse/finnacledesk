@@ -29,8 +29,7 @@ This repository is both a working application and a six-module implementation ex
 7. [Development Journey and Git History](#7-development-journey-and-git-history)
 8. [Technology Stack](#8-technology-stack)
 9. [Setup and Execution](#9-setup-and-execution)
-10. [Limitations and Future Improvements](#10-limitations-and-future-improvements)
-11. [Technical Interview Preparation](#11-technical-interview-preparation)
+
 
 ## 1. Project Overview
 
@@ -889,30 +888,3 @@ In CI the equivalent replay command is already encoded in [.github/workflows/eva
 
 The claims database is SQLite and is initialized by `claims_store.ensure_db()`. Existing expense claims are seeded from [data/expense_claims.csv](data/expense_claims.csv). Tests and evals can redirect the database through `FINNACLE_DB_PATH`; evals use a temporary database and verify the real database remains unchanged.
 
-## 10. Limitations and Future Improvements
-
-### Implemented Limitations
-
-- `/manager` has no authentication or role check in the current implementation.
-- Links use a 48-hour expiry and a locally generated secret.
-- Approval and claim storage are local SQLite files rather than a production database service.
-- Employee and claims data are sample CSV/database data, not integrated with an identity or HR system.
-- ChromaDB is local persistent storage rather than a distributed vector service.
-- RAG confidence is based on retrieved passage scores and rule-ID grounding, not full fact verification.
-- Live eval cost and latency vary by network, provider load, and model behavior.
-- Hidden-instruction protection covers known phrase patterns and model-reported instructions; it is not a general prompt-security guarantee.
-- The assistant can make four AI calls per agent graph run but no larger provider-level quota system is implemented.
-- GitHub replay protects CI from API calls but cannot detect upstream model drift until recordings are renewed.
-
-### Reasonable Future Improvements
-
-- Add SSO and manager role authorization.
-- Encrypt or externally manage the approval signing key and database credentials.
-- Add database migrations and production database deployment.
-- Integrate real employee identity, receipts, and accounting systems.
-- Add structured audit logs and metrics dashboards.
-- Expand eval coverage for duplicate dates, vendor normalization, missing fields, multi-manager races, and prompt injection variants.
-- Add provider retry headers and circuit-breaker behavior.
-- Add semantic passage thresholds and source-quality metadata.
-- Add refresh and drift detection for replay recordings.
-- Containerize the application and deploy behind HTTPS and a real reverse proxy.
