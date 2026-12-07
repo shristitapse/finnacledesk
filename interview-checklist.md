@@ -42,6 +42,8 @@ In module 3b - we implemented guard rails- 1.privacy- no access to other employe
 
 2. The rule ID quoted from the search tells us whether the AI's answer is right. When you ask about made-up rule then it shows no citation. 
 
+Module 6: we added two evals to test normal receipt approval and hidden instruction handling 
+
 3. Module 3a:The agent is not allowed to take any inputs. We are using test_the_tool_takes_no_input() for enforcing it. 
 Module 3b:the agent has implemented guard rails for employees not accessing other employee's data and to stop after 4 ai calls 
 Module 4: the agent is not allowed to make financial approval decisions or approve any claims. This is done via decide_claims()
@@ -60,6 +62,7 @@ Module 4: set, hashmap
 Module 5: state machine 
 
 7. one answer costs 8 times the input question. 
+Module 6: we built record and replay evaluation that uses MODEL_MODE=replay which tests all recorded gemini responses without making api calls or using any tokens 
 
 8.
 Module 1: Tag- module-1 
@@ -79,3 +82,6 @@ FIN-008: duplicate detection
 
 Module 5: Tag- module 5
 Functions: sign(), make_token(), check_token(), record_decision(), hmac.compare_digest()
+
+Module 6: tag- module-6
+evaluations scenarios- receipt-normal, receipt-hidden-instruction 
