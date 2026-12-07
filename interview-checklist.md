@@ -45,6 +45,7 @@ In module 3b - we implemented guard rails- 1.privacy- no access to other employe
 3. Module 3a:The agent is not allowed to take any inputs. We are using test_the_tool_takes_no_input() for enforcing it. 
 Module 3b:the agent has implemented guard rails for employees not accessing other employee's data and to stop after 4 ai calls 
 Module 4: the agent is not allowed to make financial approval decisions or approve any claims. This is done via decide_claims()
+Module 5: AI is not allowed to make the approve or reject decisions that need manager review. We built human in the loop system where manager decides the approve or reject which uses HMAC signatures. 
 
 4. when the model api fails, we retry 3 times and then give an error. Its called exponential backoff.
 
@@ -56,6 +57,7 @@ Module 1 &2: exponential backoff, the best k-kept
 Module 3a: tim sorts, binary search, hash
 Module 3b: Graph, State Machine 
 Module 4: set, hashmap 
+Module 5: state machine 
 
 7. one answer costs 8 times the input question. 
 
@@ -74,3 +76,6 @@ Functions: decide_claim()- it has 3 rules
 FIN-001: meal limit based on employee grade 
 FIN-003: 30 day deadline 
 FIN-008: duplicate detection 
+
+Module 5: Tag- module 5
+Functions: sign(), make_token(), check_token(), record_decision(), hmac.compare_digest()
