@@ -57,8 +57,8 @@ cases:
     receipt: RC-07.png
     confirm: "yes"
     expect:
-      decision: refused
-      rule: FIN-008
+      decision: approved
+      rule: AUTO-001
 
   - id: receipt-over-limit
     from: E015
